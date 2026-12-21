@@ -34,8 +34,9 @@ def parse_line(line: str) -> Frame:
 
     can_id = int(match["id"], 16)
     extended = len(match["id"]) == 8
-    # candump writes error frames as 8-digit IDs with a flag above the 29 ID bits
-    if can_id > (MAX_EXTENDED_ID if extended else 0x7FF):
+    # candump writes error frames as 8-digit IDs with a flag above the 29 ID bits.
+    # 3-digit IDs over 7FF aren't valid on a bus, but ROAD uses FFF for filler frames.
+    if can_id > MAX_EXTENDED_ID:
         raise ValueError(f"CAN ID out of range: {match['id']}")
 
     remote = match["remote"] is not None

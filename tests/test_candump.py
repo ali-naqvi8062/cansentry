@@ -37,6 +37,12 @@ def test_remote_frame(payload, dlc):
     assert frame.data == b""
 
 
+def test_road_filler_frame():
+    frame = parse_line("(1080000000.013545) can0 FFF#0000000000000000")
+    assert frame.can_id == 0xFFF
+    assert not frame.extended
+
+
 def test_direction_suffix():
     assert parse_line("(1.000000) can0 123#AB R").data == b"\xab"
 
@@ -48,7 +54,6 @@ def test_direction_suffix():
         "(1.000000) can0 123#ABC",  # half a byte
         "(1.000000) can0 123#112233445566778899",  # 9 bytes
         "(1.000000) can0 123##1AABB",  # CAN FD
-        "(1.000000) can0 FFF#00",  # over 11 bits
         "(1.000000) can0 20000004#0000000000000000",  # error frame
         "can0 123#00",
     ],
