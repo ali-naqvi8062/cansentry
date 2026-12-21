@@ -7,4 +7,11 @@ It trains a small model on recorded CAN traffic that includes real and simulated
 compiles it with TensorRT, and runs it beside the bus in a Rust process that has to check
 every frame as it arrives.
 
+## Data
+
+The attack data comes from the
+[ROAD dataset](https://doi.org/10.5281/zenodo.10462796) by Verma et al., recorded on a real car
+at Oak Ridge National Laboratory (CC BY 4.0). It isn't included here apart from short excerpts
+used in the tests. Download `road.zip` and unpack it into `data/`.
+
 Work in progress.

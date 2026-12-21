@@ -5,7 +5,7 @@ description = "CAN bus intrusion detection that runs on the vehicle"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-dependencies = []
+dependencies = ["numpy"]
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]

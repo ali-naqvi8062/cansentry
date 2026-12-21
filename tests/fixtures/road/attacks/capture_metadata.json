@@ -1,0 +1,47 @@
+{
+    "correlated_signal_attack_1": {
+        "description": "start from driving; accelerate; start injecting; car rolls to stop; stop injecting; accelerate",
+        "elapsed_sec": 33.101852,
+        "injection_data_str": "595945450000FFFF",
+        "injection_id": "0x6e0",
+        "injection_interval": [
+            9.191851,
+            30.050109
+        ],
+        "modified": false,
+        "on_dyno": true
+    },
+    "correlated_signal_attack_1_masquerade": {
+        "description": "start from driving; accelerate; start injecting; car rolls to stop; stop injecting; accelerate",
+        "elapsed_sec": 33.101852,
+        "injection_data_str": "595945450000FFFF",
+        "injection_id": "0x6e0",
+        "injection_interval": [
+            9.191851,
+            30.050109
+        ],
+        "modified": true,
+        "on_dyno": true
+    },
+    "fuzzing_attack_1": {
+        "description": "start from driving; accelerate; start injecting; vehicular histrionics ensue; stop injecting; car rolls to stop",
+        "elapsed_sec": 20.338949,
+        "injection_data_str": "FFFFFFFFFFFFFFFF",
+        "injection_id": "XXX",
+        "injection_interval": [
+            4.622975,
+            7.958234
+        ],
+        "modified": false,
+        "on_dyno": true
+    },
+    "accelerator_attack_drive_1": {
+        "description": "start from park; drive; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates to stop; park",
+        "elapsed_sec": 86.46291,
+        "injection_data_str": null,
+        "injection_id": null,
+        "injection_interval": null,
+        "modified": false,
+        "on_dyno": true
+    }
+}
