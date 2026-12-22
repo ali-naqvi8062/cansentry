@@ -7,6 +7,9 @@ requires-python = ">=3.10"
 license = "Apache-2.0"
 dependencies = ["numpy"]
 
+[project.scripts]
+cansentry = "cansentry.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
 

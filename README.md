@@ -14,4 +14,11 @@ The attack data comes from the
 at Oak Ridge National Laboratory (CC BY 4.0). It isn't included here apart from short excerpts
 used in the tests. Download `road.zip` and unpack it into `data/`.
 
+To see how often each CAN ID is sent and where the attack is:
+
+```
+pip install -e .
+cansentry stats data/road/attacks/correlated_signal_attack_1.log --top 10
+```
+
 Work in progress.
