@@ -33,9 +33,11 @@ class Capture:
 
 def load_capture(path: str | Path) -> Capture:
     path = Path(path)
-    with open(path.parent / "capture_metadata.json", encoding="utf-8") as f:
-        metadata = json.load(f)[path.stem]
     time_us, can_id, data = read_frames(path)
+    with open(path.parent / "capture_metadata.json", encoding="utf-8") as f:
+        metadata = json.load(f).get(path.stem)
+    if metadata is None:
+        raise ValueError(f"{path}: not listed in capture_metadata.json")
     return Capture(path.stem, time_us, can_id, data, _label(metadata, time_us, can_id, data))
 
 

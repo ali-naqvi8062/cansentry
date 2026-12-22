@@ -84,3 +84,10 @@ def test_rejects_other_line_widths(tmp_path, content):
     log.write_bytes(content)
     with pytest.raises(ValueError, match="46-byte lines"):
         read_frames(log)
+
+
+def test_capture_must_be_in_the_metadata(tmp_path):
+    (tmp_path / "a.log").write_bytes(GOOD)
+    (tmp_path / "capture_metadata.json").write_text("{}")
+    with pytest.raises(ValueError, match="not listed"):
+        load_capture(tmp_path / "a.log")
